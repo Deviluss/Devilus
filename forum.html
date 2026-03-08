@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Форум | Devilus</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+background:linear-gradient(135deg,#000000,#350000,#000000);
+min-height:100vh;
+}
+
+/* червоний туман */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 30% 30%,rgba(255,0,0,0.25),transparent 60%),
+radial-gradient(circle at 70% 70%,rgba(255,0,0,0.2),transparent 60%);
+animation:fog 12s infinite alternate;
+pointer-events:none;
+}
+
+@keyframes fog{
+0%{opacity:0.3;}
+100%{opacity:0.6;}
+}
+
+h1{
+text-align:center;
+padding:30px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+padding:20px;
+}
+
+textarea{
+width:100%;
+height:90px;
+border-radius:10px;
+border:none;
+padding:10px;
+font-size:16px;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+background:#d10000;
+border:none;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#ff2a2a;
+}
+
+.post{
+background:#141414;
+border-left:5px solid #d10000;
+padding:15px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(255,0,0,0.2);
+}
+
+.date{
+font-size:12px;
+opacity:0.7;
+margin-top:8px;
+}
+
+.reactions{
+margin-top:10px;
+display:flex;
+gap:10px;
+}
+
+.react{
+background:#222;
+border:none;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+color:white;
+}
+
+.react:hover{
+background:#333;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Форум Devilus</h1>
+
+<div class="container">
+
+<textarea id="message" placeholder="Напишіть повідомлення..."></textarea>
+<button onclick="sendMessage()">Опублікувати</button>
+
+<div id="posts"></div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { 
+getFirestore, 
+collection, 
+addDoc, 
+onSnapshot, 
+updateDoc, 
+doc 
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyASIytRdkpBBexE1C-qxRlbRsxo452T728",
+  authDomain: "devilus-forum.firebaseapp.com",
+  projectId: "devilus-forum",
+  storageBucket: "devilus-forum.firebasestorage.app",
+  messagingSenderId: "317290651392",
+  appId: "1:317290651392:web:7d75accc4aee3138449de5",
+  measurementId: "G-4FYSW9D9W1"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.sendMessage = async function(){
+
+let text=document.getElementById("message").value;
+
+if(text.trim()=="") return;
+
+await addDoc(collection(db,"posts"),{
+text:text,
+time:Date.now(),
+likes:0,
+hearts:0,
+fire:0
+});
+
+document.getElementById("message").value="";
+}
+
+function formatDate(time){
+
+let d=new Date(time);
+
+return d.toLocaleString("uk-UA");
+
+}
+
+onSnapshot(collection(db,"posts"),(snapshot)=>{
+
+let posts=document.getElementById("posts");
+posts.innerHTML="";
+
+snapshot.forEach((docSnap)=>{
+
+let data=docSnap.data();
+
+let post=document.createElement("div");
+post.className="post";
+
+post.innerHTML=`
+
+<div>${data.text}</div>
+
+<div class="date">
+${formatDate(data.time)}
+</div>
+
+<div class="reactions">
+
+<button class="react" onclick="react('${docSnap.id}','likes')">
+👍 ${data.likes}
+</button>
+
+<button class="react" onclick="react('${docSnap.id}','hearts')">
+❤️ ${data.hearts}
+</button>
+
+<button class="react" onclick="react('${docSnap.id}','fire')">
+🔥 ${data.fire}
+</button>
+
+</div>
+`;
+
+posts.prepend(post);
+
+});
+
+});
+
+window.react = async function(id,type){
+
+const ref=doc(db,"posts",id);
+
+const post=document.querySelector(`[onclick="react('${id}','${type}')"]`);
+
+let current=parseInt(post.innerText.split(" ")[1]);
+
+await updateDoc(ref,{
+[type]:current+1
+});
+
+}
+
+</script>
+
+</body>
+</html>

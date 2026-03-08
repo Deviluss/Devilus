@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Devilus</title>
+
+<style>
+
+
+header img{
+    width:60px;
+    height:60px;
+}
+
+header h1{
+    font-size:42px;
+    margin:0;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:40px;
+    line-height:1.6;
+}
+
+h2{
+    margin-top:40px;
+}
+
+ul{
+    padding-left:20px;
+}
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    background:#3a7cff;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#5b94ff;
+    transform:scale(1.05);
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:#1a1a1a;
+    font-size:14px;
+}
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#0f0f0f;
+    color:white;
+}
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    padding:30px;
+    background:#1a1a1a;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="logo.png" alt="Devilus Logo">
+<h1>Devilus</h1>
+</header>
+
+<div class="container">
+
+<p>
+Devilus - український приватний Minecraft RP-сервер, який працює на Java Edition з модами. 
+Йому вже декілька років, проте з кожним сезоном він поповнюється новими механіками та еволюціонує.
+</p>
+
+<h2>Основне про нього:</h2>
+
+<ul>
+<li>зараз 7-й сезон сервера</li>
+<li>версія гри 1.21.7 Fabric</li>
+<li>сервер модифікований (Vanilla+) - додаються моди, але геймплей близький до звичайного виживання</li>
+<li>гравці можуть створювати все, що побажає їхня фантазія</li>
+<li>сервер має власний сюжет, що перегукується місцями з минулими сезонами</li>
+<li>кожен сезон зазвичай означає новий світ / вайп і нову історію сервера</li>
+</ul>
+
+<h2>На нашому сервері є:</h2>
+
+<ul>
+<li>кастомні моди (декор, голосовий чат, зброя тощо)</li>
+<li>ролеплей</li>
+<li>івенти від серверу</li>
+<li>своя потужна спільнота</li>
+</ul>
+
+<div class="buttons">
+
+<button onclick="location.href='join.html'">Приєднатися</button>
+
+<button onclick="location.href='creators.html'">Контент-мейкери</button>
+
+<button onclick="location.href='lore.html'">Лор серверу</button>
+
+<button onclick="location.href='https://discord.gg/NcWUGw8nEg'">Діскорд</button>
+
+</div>
+
+<h2>IP сервера</h2>
+
+<button onclick="copyIP()">devilus.falix.me</button>
+
+<script>
+function copyIP(){
+navigator.clipboard.writeText("devilus.falix.me");
+alert("IP скопійовано!");
+}
+</script>
+
+</div>
+
+<style>
+
+.forumBtn{
+padding:14px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#ff0000,#8b0000);
+color:white;
+cursor:pointer;
+box-shadow:0 0 15px rgba(255,0,0,0.5);
+transition:0.3s;
+}
+
+.forumBtn:hover{
+transform:scale(1.08);
+box-shadow:0 0 25px rgba(255,0,0,0.9);
+}
+
+</style>
+
+<button class="forumBtn" onclick="window.location.href='forum.html'">
+🔥 Перейти на форум
+</button>
+
+<script>
+
+</div>
+
+<footer>
+© Devilus Minecraft Server / by. Kipiatok
+</footer>
+
+</body>
+</html>
